@@ -7,6 +7,9 @@ import { useState, useEffect } from "react";
 
 export default function MiniBarPage() {
   const { items, addToCart } = useCart();
+    const getCartQuantity = (productId: string) => {
+    return items.find((item) => item.id === productId)?.quantity ?? 0;
+  };
 
   const [stock, setStock] = useState<any[]>([]);
   const [loadingStock, setLoadingStock] = useState(true);
@@ -70,7 +73,8 @@ export default function MiniBarPage() {
                     (s) => s.product_id === product.id
                   )?.quantity ?? 0;
 
-                const disponible = productStock > 0;
+                const cartQuantity = getCartQuantity(product.id);
+const disponible = productStock > cartQuantity;
 
                 return (
                   <div
@@ -133,7 +137,8 @@ export default function MiniBarPage() {
                     .filter((s) => s.category === "jus")
                     .map((jus) => {
 
-                      const disponible = jus.quantity > 0;
+                      const cartQuantity = getCartQuantity(jus.product_id);
+const disponible = jus.quantity > cartQuantity;
 
                       return (
                         <div
