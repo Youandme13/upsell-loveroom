@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 type StockItem = {
   id: number;
@@ -72,6 +73,21 @@ export default function StockPage() {
   return (
     <main className="min-h-screen bg-pink-50 p-8">
       <div className="max-w-md mx-auto">
+        <div className="flex justify-between mb-6">
+  <Link
+    href="/admin"
+    className="text-pink-600 hover:text-pink-700"
+  >
+    ← Administration
+  </Link>
+
+  <Link
+  href="/commandes"
+  className="text-pink-600 hover:text-pink-700"
+>
+  Commandes →
+</Link>
+</div>
         <h1 className="text-3xl font-bold text-pink-700 text-center mb-8">
           Gestion du stock
         </h1>
