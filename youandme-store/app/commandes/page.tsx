@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 type Produit = {
@@ -49,6 +50,22 @@ export default function Commandes() {
   return (
     <main className="min-h-screen bg-pink-50 p-8">
       <div className="max-w-3xl mx-auto">
+        
+<div className="flex justify-between mb-6">
+  <Link
+    href="/admin"
+    className="text-pink-600 hover:text-pink-700"
+  >
+    ← Administration
+  </Link>
+
+  <Link
+    href="/stock"
+    className="text-pink-600 hover:text-pink-700"
+  >
+    Stock →
+  </Link>
+</div>
         <h1 className="text-3xl font-bold text-center">
           Gestion des commandes
         </h1>

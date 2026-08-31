@@ -11,14 +11,33 @@ type Coffre = {
   commande_id: string | null;
 };
 
+async function verifierConnexion() {
+  const response = await fetch("/api/admin/check");
+
+  return response.ok;
+}
 export default function AdminPage() {
   const [motDePasse, setMotDePasse] = useState("");
   const [connecte, setConnecte] = useState(false);
   const [erreur, setErreur] = useState("");
   const [chargement, setChargement] = useState(false);
+  useEffect(() => {
+  verifierConnexion().then((authentifie) => {
+    if (authentifie) {
+      setConnecte(true);
+    }
+  });
+}, []);
 
   const [coffre, setCoffre] = useState<Coffre | null>(null);
   const [chargementCoffre, setChargementCoffre] = useState(false);
+  useEffect(() => {
+  verifierConnexion().then((authentifie) => {
+    if (authentifie) {
+      setConnecte(true);
+    }
+  });
+}, []);
   const [messageCoffre, setMessageCoffre] = useState("");
 
   async function seConnecter() {
